@@ -2,17 +2,16 @@
 
 import Link from "next/link";
 
+const SocialIcon = ({ d, href }) => (
+    <a href={href} className="p-2 rounded-full bg-gray-50 dark:bg-zinc-900 text-gray-400 hover:text-blue-600 transition-colors">
+        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d={d} />
+        </svg>
+    </a>
+);
+
 const Footer = () => {
     const currentYear = new Date().getFullYear();
-
-    // Reusable Icon Wrapper to keep it clean
-    const SocialIcon = ({ d, href }) => (
-        <a href={href} className="p-2 rounded-full bg-gray-50 dark:bg-zinc-900 text-gray-400 hover:text-blue-600 transition-colors">
-            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d={d} />
-            </svg>
-        </a>
-    );
 
     return (
         <footer className="bg-blue-50 dark:bg-zinc-950 border-t border-gray-100 dark:border-zinc-800 pb-8 pt-20">

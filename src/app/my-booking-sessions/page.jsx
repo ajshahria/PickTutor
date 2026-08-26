@@ -51,7 +51,7 @@ const MyBookingSessions = async () => {
                         </svg>
                     </div>
                     <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-200">No sessions found!</h3>
-                    <p className="text-gray-500 mb-8 max-w-sm text-center">It looks like you haven't booked any tutors yet. Start your learning journey today!</p>
+                    <p className="text-gray-500 mb-8 max-w-sm text-center">It looks like you haven&apos;t booked any tutors yet. Start your learning journey today!</p>
                     <Link href="/tutors" className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl transition-all shadow-lg shadow-blue-200 dark:shadow-none uppercase text-xs tracking-[0.2em]">
                         Explore Tutors
                     </Link>

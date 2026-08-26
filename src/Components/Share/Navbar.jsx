@@ -5,8 +5,9 @@ import { Button, Drawer } from "@heroui/react";
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { authClient } from '@/lib/auth-client';
+import { useMounted } from '@/lib/useMounted';
 import { ChartBar, LogOut, Moon, Sun } from 'lucide-react';
 import { toast } from 'react-toastify';
 
@@ -16,11 +17,7 @@ const Navbar = () => {
     const { theme, setTheme } = useTheme();
 
     const [isOpen, setIsOpen] = useState(false);
-    const [mounted, setMounted] = useState(false);
-
-    useEffect(() => {
-        setMounted(true);
-    }, []);
+    const mounted = useMounted();
 
     const handleSingOut = async () => {
         await authClient.signOut({

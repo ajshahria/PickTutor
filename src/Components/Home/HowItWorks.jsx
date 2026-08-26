@@ -36,7 +36,7 @@ export const HowItWorks = () => {
                 {/* Header */}
                 <div className="text-center mb-20">
                     <h2 className="text-3xl lg:text-5xl font-black text-gray-900 dark:text-white mb-4">
-                        Here's how it works for <span className="text-blue-600">Students</span>
+                        Here&apos;s how it works for <span className="text-blue-600">Students</span>
                     </h2>
                     <div className="h-1.5 w-24 bg-blue-600 mx-auto rounded-full"></div>
                 </div>

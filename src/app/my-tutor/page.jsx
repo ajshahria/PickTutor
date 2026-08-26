@@ -109,7 +109,7 @@ const MyTutorPage = async () => {
                 {myTutors?.length === 0 && (
                     <div className="text-center py-20">
                         <div className="text-6xl mb-4">📭</div>
-                        <h2 className="text-xl font-bold text-gray-400">You haven't added any tutors yet.</h2>
+                        <h2 className="text-xl font-bold text-gray-400">You haven&apos;t added any tutors yet.</h2>
                     </div>
                 )}
             </div>

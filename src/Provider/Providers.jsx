@@ -1,15 +1,10 @@
 "use client";
 
 import { ThemeProvider as NextThemesProvider } from "next-themes";
-import { useEffect, useState } from "react";
+import { useMounted } from "@/lib/useMounted";
 
 export function Providers({ children }) {
-  const [mounted, setMounted] = useState(false);
-
-  // useEffect only runs on the client
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
 
   // During SSR (Server Side Rendering), we return the children without the Provider
   // This prevents the <script> tag from being injected too early

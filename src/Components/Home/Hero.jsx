@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay, EffectFade } from 'swiper/modules';
 import { Button } from "@heroui/react";
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useMounted } from '@/lib/useMounted';
 
 // Swiper styles
 import 'swiper/css';
@@ -13,11 +13,7 @@ import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
 
 const Hero = () => {
-    const [mounted, setMounted] = useState(false);
-
-    useEffect(() => {
-        setMounted(true);
-    }, []);
+    const mounted = useMounted();
 
     const slides = [
         {
