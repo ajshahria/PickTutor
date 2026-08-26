@@ -46,8 +46,16 @@
    ```env
    NEXT_PUBLIC_SERVER_URI=https://medi-queue-server-kappa.vercel.app
    BETTER_AUTH_URL=https://medi-queue-tutor-booking-system-theta.vercel.app
+   BETTER_AUTH_SECRET=your_secure_auth_secret
    MONGO_URI=your_mongodb_connection_string
+   GOOGLE_CLIENT_ID=your_google_oauth_client_id
+   GOOGLE_CLIENT_SECRET=your_google_oauth_client_secret
    ```
+
+   For Google OAuth, create a Web application OAuth client in Google Cloud and add:
+
+   - Authorized JavaScript origin: `https://medi-queue-tutor-booking-system-theta.vercel.app`
+   - Authorized redirect URI: `https://medi-queue-tutor-booking-system-theta.vercel.app/api/auth/callback/google`
 
 4. Start the development server:
    ```bash

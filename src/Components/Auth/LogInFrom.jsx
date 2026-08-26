@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 
 const LogInFrom = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const router = useRouter();
 
   const onSubmit = async (e) => {
@@ -35,13 +36,21 @@ const LogInFrom = () => {
   };
 
   const googleSingIn = async () => {
+    setIsGoogleLoading(true);
+
     try {
-      await authClient.signIn.social({
+      const { error } = await authClient.signIn.social({
         provider: "google",
         callbackURL: "/",
       });
+
+      if (error) {
+        toast.error(error.message || "Google login is unavailable");
+      }
     } catch (err) {
       toast.error("Google login failed");
+    } finally {
+      setIsGoogleLoading(false);
     }
   };
 
@@ -148,6 +157,7 @@ const LogInFrom = () => {
           <button
             onClick={googleSingIn}
             type="button"
+            disabled={isGoogleLoading}
             className="w-full h-12 flex items-center justify-center gap-3 px-4 border border-gray-200 dark:border-zinc-800 rounded-xl bg-transparent hover:bg-gray-50 dark:hover:bg-zinc-800 text-gray-700 dark:text-zinc-200 font-bold transition-all"
           >
             <svg
@@ -172,7 +182,7 @@ const LogInFrom = () => {
                 d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
               />
             </svg>
-            <span>Sign in with Google</span>
+            <span>{isGoogleLoading ? "Connecting to Google…" : "Sign in with Google"}</span>
           </button>
 
           {/* Register Link */}

@@ -10,6 +10,7 @@ import { toast } from "react-toastify";
 
 const SingUpFrom = () => {
     const [isVisible, setIsVisible] = useState(false);
+    const [isGoogleLoading, setIsGoogleLoading] = useState(false);
     const router = useRouter();
 
     const onSubmit = async (e) => {
@@ -41,13 +42,21 @@ const SingUpFrom = () => {
     };
 
     const googleSingIn = async () => {
+        setIsGoogleLoading(true);
+
         try {
-            await authClient.signIn.social({
+            const { error } = await authClient.signIn.social({
                 provider: "google",
                 callbackURL: "/",
             });
+
+            if (error) {
+                toast.error(error.message || "Google sign in is unavailable");
+            }
         } catch (err) {
             toast.error("Google sign in failed");
+        } finally {
+            setIsGoogleLoading(false);
         }
     };
 
@@ -186,6 +195,7 @@ const SingUpFrom = () => {
                     <button
                         onClick={googleSingIn}
                         type="button"
+                        disabled={isGoogleLoading}
                         className="w-full h-12 flex items-center justify-center gap-3 px-4 border border-gray-200 dark:border-zinc-800 rounded-xl bg-transparent hover:bg-gray-50 dark:hover:bg-zinc-800 text-gray-700 dark:text-zinc-200 font-bold transition-all"
                     >
                         <svg
@@ -198,7 +208,7 @@ const SingUpFrom = () => {
                             <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
                             <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
                         </svg>
-                        <span>Continue with Google</span>
+                        <span>{isGoogleLoading ? "Connecting to Google…" : "Continue with Google"}</span>
                     </button>
 
                     {/* Login Link */}
