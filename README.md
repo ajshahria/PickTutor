@@ -1,8 +1,11 @@
 # MediQueue – Tutor Booking System
 
-[![Live Site](https://img.shields.io/badge/Live%20Demo-MediQueue-blue?style=for-the-badge)](https://mediqueue.vercel.app)
+[![Live Site](https://img.shields.io/badge/Live%20Demo-MediQueue-blue?style=for-the-badge)](https://medi-queue-tutor-booking-system.vercel.app/)
 
-**MediQueue** is a modern, full-stack tutor booking web application designed to simplify the tutor selection and booking process. Students can register, log in, browse available tutors across subjects, and book online learning sessions in real time with dynamic slot management and session tokens.
+**Live Website URL**: [https://medi-queue-tutor-booking-system.vercel.app/](https://medi-queue-tutor-booking-system.vercel.app/)  
+**Server API URL**: [https://medi-queue-server-kappa.vercel.app/](https://medi-queue-server-kappa.vercel.app/)
+
+**MediQueue** is a modern, full-stack tutor booking web application where students can register, log in, browse available tutors, and book online learning sessions based on subject and time availability.
 
 ## 🌟 Key Features
 
@@ -40,11 +43,9 @@
 
 3. Configure environment variables in `.env.local`:
    ```env
-   NEXT_PUBLIC_SERVER_URI=http://localhost:5000
-   BETTER_AUTH_URL=http://localhost:3000
+   NEXT_PUBLIC_SERVER_URI=https://medi-queue-server-kappa.vercel.app
+   BETTER_AUTH_URL=https://medi-queue-tutor-booking-system.vercel.app
    MONGO_URI=your_mongodb_connection_string
-   GOOGLE_CLIENT_ID=your_google_client_id
-   GOOGLE_CLIENT_SECRET=your_google_client_secret
    ```
 
 4. Start the development server:
