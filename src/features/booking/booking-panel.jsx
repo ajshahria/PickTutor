@@ -1,10 +1,12 @@
 'use client';
 import { useState } from 'react';
+import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { CircleCheck } from 'lucide-react';
 import { useAccount } from '@/features/account/account-context';
 import { api } from '@/lib/api-client';
 import { cx } from '@/lib/cx';
+import { DEMO_TUTOR, demoEnabled } from '@/lib/demo';
 import { lessonPrice, money } from '@/lib/options';
 import { Button, LinkButton } from '@/ui/button';
 import { Dialog } from '@/ui/dialog';
@@ -12,12 +14,21 @@ import { Field, FormError } from '@/ui/form';
 import { formatTime } from '@/ui/local-time';
 import { SlotPicker } from './slot-picker';
 
+/** Only one sample tutor has a login, so visitors who want to see the tutor's side need to know which. */
+const DemoHint = ({ slug }) => (
+  <p className="mt-4 rounded-xl bg-accent-soft p-4 text-left text-accent-soft-foreground">
+    {slug === DEMO_TUTOR.slug
+      ? <>Want to see the other side? Log out, choose “Try as tutor” and accept this request yourself.</>
+      : <>This is a sample tutor, so nobody will answer. To see a request accepted, book <Link href={`/tutors/${DEMO_TUTOR.slug}`} className="font-semibold underline underline-offset-4">{DEMO_TUTOR.name}</Link> and then choose “Try as tutor” on the login page.</>}
+  </p>
+);
+
 const TIME_PROBLEMS = ['slot_taken', 'slot_unavailable', 'student_busy'];
 
 export function BookingPanel({ tutor, initialType, initialTime }) {
   const router = useRouter();
   const pathname = usePathname();
-  const { user, isPending } = useAccount();
+  const { user, tutor: ownProfile, isPending } = useAccount();
   const [type, setType] = useState(initialType === 'regular' || !tutor.trial.enabled ? 'regular' : 'trial');
   const [time, setTime] = useState(initialTime);
   const [reloadKey, setReloadKey] = useState(0);
@@ -82,10 +93,19 @@ export function BookingPanel({ tutor, initialType, initialTime }) {
       {step === 'choose' && failure && <div className="mb-4"><FormError>{failure}</FormError></div>}
       <SlotPicker slug={tutor.slug} type={type} value={time} onChange={(iso) => { setTime(iso); setFailure(''); }} reloadKey={reloadKey} />
 
-      <Button look="action" size="lg" className="mt-5 w-full" disabled={!time || isPending} onClick={next}>
-        {time ? 'Continue' : 'Choose a time'}
-      </Button>
-      <p className="mt-2.5 text-center text-sm text-muted">You pay the tutor directly. Nothing is charged here.</p>
+      {ownProfile?.slug === tutor.slug ? (
+        <div className="mt-5 rounded-xl bg-surface-secondary p-4">
+          <p>This is your own profile. Students see these free times.</p>
+          <LinkButton href="/dashboard/availability" look="outline" className="mt-3 w-full">Edit weekly hours</LinkButton>
+        </div>
+      ) : (
+        <>
+          <Button look="action" size="lg" className="mt-5 w-full" disabled={!time || isPending} onClick={next}>
+            {time ? 'Continue' : 'Choose a time'}
+          </Button>
+          <p className="mt-2.5 text-center text-sm text-muted">You pay the tutor directly. Nothing is charged here.</p>
+        </>
+      )}
 
       <Dialog open={step !== 'choose'} onClose={close} title={step === 'done' ? 'Request sent' : `Book with ${tutor.name}`}>
         {step === 'done' ? (
@@ -93,6 +113,7 @@ export function BookingPanel({ tutor, initialType, initialTime }) {
             <CircleCheck className="mx-auto size-14 text-accent" strokeWidth={1.5} aria-hidden />
             <p className="mt-3 text-lg font-semibold">{time && formatTime(time)}</p>
             <p className="mt-2 text-muted">{tutor.name} will reply to your request. The answer, and how to join, appear under My lessons.</p>
+            {tutor.isDemo && demoEnabled && <DemoHint slug={tutor.slug} />}
             <div className="mt-6 grid gap-2 sm:grid-cols-2">
               <Button look="outline" onClick={close}>Close</Button>
               <LinkButton href="/dashboard/lessons">Go to My lessons</LinkButton>
@@ -106,7 +127,7 @@ export function BookingPanel({ tutor, initialType, initialTime }) {
               <dt className="text-muted">Price</dt><dd className="text-right font-semibold">{money(lessonPrice(tutor, type))}</dd>
             </dl>
             <FormError>{failure}</FormError>
-            <Field label="Phone number" hint="Shared with the tutor only after they accept." error={phoneError}>
+            <Field label="Phone number" hint={tutor.isDemo ? 'This is a sample tutor, so your number is not saved. Your name and note are visible to other demo visitors.' : 'Shared with the tutor only after they accept.'} error={phoneError}>
               {(props) => <input {...props} type="tel" autoComplete="tel" maxLength={20} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />}
             </Field>
             <Field label="What would you like to work on?" optional>

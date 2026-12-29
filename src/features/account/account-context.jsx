@@ -1,6 +1,5 @@
 'use client';
 import { createContext, use, useCallback, useEffect, useMemo, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { toast } from 'react-toastify';
 import { authClient } from '@/lib/auth-client';
 import { api, clearToken } from '@/lib/api-client';
@@ -12,7 +11,6 @@ const EMPTY = { role: 'user', tutor: null, favorites: [] };
 
 /** Who is logged in, plus what the API knows about them (role, tutor profile, saved tutors). */
 export function AccountProvider({ children }) {
-  const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
   const userId = session?.user.id;
   const [loaded, setLoaded] = useState({ userId: null, data: EMPTY });
@@ -53,12 +51,12 @@ export function AccountProvider({ children }) {
     const signOut = async () => {
       await authClient.signOut();
       clearToken();
-      router.push('/');
-      router.refresh();
+      // A full page load, so nothing private stays in memory.
+      window.location.assign('/');
     };
 
     return { user: session?.user || null, isPending, ...data, refresh, toggleFavorite, signOut };
-  }, [session, userId, isPending, loaded, refresh, router]);
+  }, [session, userId, isPending, loaded, refresh]);
 
   return <AccountContext value={value}>{children}</AccountContext>;
 }

@@ -1,65 +1,83 @@
-# MediQueue – Tutor Booking System
+# MediQueue
 
-[![Live Site](https://img.shields.io/badge/Live%20Demo-MediQueue-blue?style=for-the-badge)](https://medi-queue-tutor-booking-system-theta.vercel.app/)
+A tutor booking website. Students compare tutors, see their real free times and book an exact slot. Tutors set weekly hours and accept or decline requests.
 
-**Live Website URL**: [https://medi-queue-tutor-booking-system-theta.vercel.app/](https://medi-queue-tutor-booking-system-theta.vercel.app/)
+**Live site:** https://medi-queue-tutor-booking-system-theta.vercel.app
+**API repository:** https://github.com/AbdulJulilShahria/MediQueue-Server
 
-**Server API URL**: [https://medi-queue-server-kappa.vercel.app/](https://medi-queue-server-kappa.vercel.app/)
+![Home page](docs/screenshots/home.jpg)
 
-**MediQueue** is a modern, full-stack tutor booking web application where students can register, log in, browse available tutors, and book online learning sessions based on subject and time availability.
+## Try it in two minutes
 
-## 🌟 Key Features
+1. Open **Log in** and choose **Try as student**.
+2. Open Nadia Rahman's profile, pick a free time and send the request.
+3. Log out, log in again with **Try as tutor**, and accept the request with a meeting link.
 
-- 🎓 **Interactive Tutor Discovery**: Browse verified professional tutors in a responsive 3-column card grid with case-insensitive search by tutor name using MongoDB `$regex`.
-- 📅 **Date Range Filtering**: Filter tutors by session start date ranges (`$gte` and `$lte`) to find upcoming learning sessions conveniently.
-- ⏱️ **Smart Booking System**: Automatic slot availability validation — system prevents overbooking when `totalSlot` reaches 0 or if booking before the session start date, and auto-decrements total slots on booking.
-- 🔐 **JWT Token Authentication**: Secure user authentication powered by `better-auth` supporting email/password registration with strict password validation (uppercase, lowercase, min 6 characters) and Google Social Login.
-- 📊 **User Dashboards**: Dedicated "My Tutors" management table (with inline edit modal and delete confirmation dialog) and "My Booked Sessions" dashboard with interactive cancellation confirmation.
-- 🌗 **Dark / Light Theme**: Built-in theme toggling across the entire application with smooth HeroUI components and Tailwind CSS styling.
+Tutors, lessons and reviews are sample data. No payment is taken: students pay tutors directly.
 
-## 🛠️ Tech Stack
+## What it does
 
-- **Frontend**: Next.js 16 (App Router), React 19, Tailwind CSS v4, HeroUI, Framer Motion, Lucide Icons, React Toastify, Swiper
-- **Backend**: Express.js 5, Node.js, MongoDB Atlas (Native Node SDK)
-- **Authentication**: Better Auth with JWT plugin & MongoDB Adapter
+- **Search** by subject, price, day, time, level, city and teaching mode. Filters live in the address, so results can be shared.
+- **Calendar booking** in the visitor's own time zone, with 30-minute trials and 60-minute lessons.
+- **No double booking.** The database itself rejects overlapping lessons, even when requests arrive at the same moment.
+- **Student dashboard:** upcoming and past lessons, change time, cancel, review, saved tutors.
+- **Tutor dashboard:** requests, meeting links, weekly hours, days off, public profile.
+- **Honest reviews:** only after a completed lesson, and once per lesson.
+- **Tutor approval** by an admin before a profile is listed.
+- Light and dark colours, phone to desktop, usable with a keyboard.
 
-## 🚀 Getting Started
+| Search | Profile and calendar | Tutor requests |
+|---|---|---|
+| ![Search](docs/screenshots/tutors.jpg) | ![Profile](docs/screenshots/profile.jpg) | ![Requests](docs/screenshots/teaching.jpg) |
 
-### Prerequisites
-- Node.js (v18+)
-- MongoDB Atlas Database
+## Built with
 
-### Installation
+Next.js 16 (App Router), React 19, Tailwind CSS 4, HeroUI 3 and Better Auth. The API uses Express 5, MongoDB and Zod.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/AbdulJulilShahria/MediQueue-Tutor-Booking-System.git
-   cd client\ side
-   ```
+## Structure
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+```
+src/app         pages
+src/features    one folder per topic: booking, lessons, teaching, tutors, account, nav, home
+src/ui          small shared building blocks
+src/lib         API helpers, login setup, options
+src/proxy.js    sends visitors without a login away from /dashboard and /admin
+```
 
-3. Configure environment variables in `.env.local`:
-   ```env
-   NEXT_PUBLIC_SERVER_URI=https://medi-queue-server-kappa.vercel.app
-   BETTER_AUTH_URL=https://medi-queue-tutor-booking-system-theta.vercel.app
-   BETTER_AUTH_SECRET=your_secure_auth_secret
-   MONGO_URI=your_mongodb_connection_string
-   GOOGLE_CLIENT_ID=your_google_oauth_client_id
-   GOOGLE_CLIENT_SECRET=your_google_oauth_client_secret
-   ```
+Pages load data on the server. The browser calls the API directly only for actions, using a short-lived token.
 
-   For Google OAuth, create a Web application OAuth client in Google Cloud and add:
+## Run it on your computer
 
-   - Authorized JavaScript origin: `https://medi-queue-tutor-booking-system-theta.vercel.app`
-   - Authorized redirect URI: `https://medi-queue-tutor-booking-system-theta.vercel.app/api/auth/callback/google`
+You need Node.js 20.19 or newer. Start the API first, as described in its README. Then:
 
-4. Start the development server:
-   ```bash
-   npm run dev
-   ```
+```bash
+npm install
+cp .env.example .env.development.local   # fill in BETTER_AUTH_SECRET
+npm run dev
+```
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open http://localhost:3000. The sample data comes from `npm run seed` in the API project, while this site is running.
+
+| Variable | Meaning |
+|---|---|
+| `NEXT_PUBLIC_SERVER_URI` | Address of the API |
+| `BETTER_AUTH_URL` | Address of this site |
+| `BETTER_AUTH_SECRET` | Long random text that protects logins |
+| `MONGO_URI` | The same database the API uses |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Optional Google login |
+| `NEXT_PUBLIC_DEMO_LOGIN` | `true` shows the one-click demo logins |
+
+For Google login, add `<site address>/api/auth/callback/google` as a redirect address in Google Cloud.
+
+## Checks
+
+```bash
+npm run lint
+npm run build
+```
+
+The booking rules are tested in the API project.
+
+## Deploy
+
+Deploy the API first, then this site. On Vercel, set the variables above for the live addresses. The API README explains how to add the sample data.

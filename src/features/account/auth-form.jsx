@@ -1,7 +1,6 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { Eye, EyeOff } from 'lucide-react';
 import { authClient } from '@/lib/auth-client';
 import { clearToken } from '@/lib/api-client';
@@ -26,7 +25,6 @@ const check = ({ name, email, password }, isSignUp) => ({
 
 export function AuthForm({ mode, next, google }) {
   const isSignUp = mode === 'register';
-  const router = useRouter();
   const [values, setValues] = useState({ name: '', email: '', password: '' });
   const [errors, setErrors] = useState({});
   const [failure, setFailure] = useState('');
@@ -45,8 +43,8 @@ export function AuthForm({ mode, next, google }) {
     }
     if (label === 'google') return; // the browser is leaving for Google
     clearToken();
-    router.push(next);
-    router.refresh();
+    // A full page load, because Next may have cached "go to login" for pages that were closed to visitors.
+    window.location.assign(next);
   };
 
   const submit = (event) => {

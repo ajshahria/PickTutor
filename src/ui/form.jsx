@@ -16,7 +16,7 @@ export function Field({ label, hint, error, optional = false, className, childre
       </label>
       {hint && <p id={`${id}-hint`} className="-mt-1 text-sm text-muted">{hint}</p>}
       {children({ id, className: 'field', 'aria-describedby': described, 'aria-invalid': error ? true : undefined })}
-      {error && <p id={`${id}-error`} className="text-sm font-medium text-danger">{error}</p>}
+      {error && <p id={`${id}-error`} role="alert" className="text-sm font-medium text-danger">{error}</p>}
     </div>
   );
 }

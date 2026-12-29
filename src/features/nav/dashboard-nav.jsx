@@ -1,4 +1,5 @@
 'use client';
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { CalendarDays, CircleUser, Heart, IdCard, Inbox, Clock } from 'lucide-react';
@@ -8,6 +9,14 @@ import { cx } from '@/lib/cx';
 export function DashboardNav() {
   const pathname = usePathname();
   const { tutor } = useAccount();
+  const nav = useRef(null);
+
+  // On phones the links are one scrolling row. Keep the current one in view.
+  useEffect(() => {
+    const current = nav.current.querySelector('[aria-current]');
+    if (current) nav.current.scrollLeft = current.offsetLeft - nav.current.offsetLeft - 20;
+  }, [pathname, tutor]);
+
   const groups = [
     { title: 'Learning', links: [['/dashboard/lessons', 'My lessons', CalendarDays], ['/dashboard/saved', 'Saved tutors', Heart]] },
     {
@@ -19,7 +28,7 @@ export function DashboardNav() {
     { title: 'You', links: [['/dashboard/account', 'Account', CircleUser]] },
   ];
   return (
-    <nav aria-label="Dashboard" className="-mx-5 overflow-x-auto px-5 pb-1 lg:mx-0 lg:overflow-visible lg:px-0">
+    <nav ref={nav} aria-label="Dashboard" className="-mx-5 overflow-x-auto px-5 pb-1 lg:mx-0 lg:overflow-visible lg:px-0">
       <div className="flex gap-1 lg:flex-col lg:gap-6">
         {groups.map(({ title, links }) => (
           <div key={title}>

@@ -20,7 +20,7 @@ const later = (time, steps) => HOURS[Math.min(HOURS.indexOf(time) + steps, HOURS
 const prettyDate = (iso) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
 
 const TimeSelect = ({ name, value, options, onChange }) => (
-  <select className="field !w-auto" aria-label={name} value={value} onChange={(event) => onChange(event.target.value)}>
+  <select className="field !w-auto !pl-2.5 !pr-7 sm:!pr-9" aria-label={name} value={value} onChange={(event) => onChange(event.target.value)}>
     {options.map((time) => <option key={time} value={time}>{label(time)}</option>)}
   </select>
 );
@@ -90,7 +90,7 @@ function Editor({ tutor, isNew, onSaved }) {
               <p className="flex min-h-11 items-center font-semibold">{name}</p>
               <div className="flex flex-col items-start gap-2">
                 {windows.map((w) => (
-                  <div key={w.key} className="flex flex-wrap items-center gap-2">
+                  <div key={w.key} className="flex items-center gap-1.5 sm:gap-2">
                     <TimeSelect name={`${name} from`} value={w.start} options={HOURS.slice(0, -1)} onChange={(start) => change(w.key, { start, end: w.end > start ? w.end : later(start, 2) })} />
                     <span>to</span>
                     <TimeSelect name={`${name} to`} value={w.end} options={HOURS.filter((time) => time > w.start)} onChange={(end) => change(w.key, { end })} />

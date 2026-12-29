@@ -53,7 +53,7 @@ export function TutorCard({ tutor }) {
 /** Small upright card used on the home page. */
 export function TutorTile({ tutor }) {
   return (
-    <Card as="article" className="relative flex flex-col p-5 transition-colors hover:border-accent">
+    <Card as="article" className="relative flex min-w-0 flex-col p-5 transition-colors hover:border-accent">
       <div className="flex items-center gap-4">
         <Avatar src={tutor.photo} name={tutor.name} size={72} className="rounded-xl" />
         <div className="min-w-0">
