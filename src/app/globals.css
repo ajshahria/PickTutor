@@ -1,28 +1,160 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 
-:root {
-    --swiper-theme-color: #006FEE;
-    /* HeroUI Primary Blue */
+/* One place for every colour. HeroUI components read the same variables. */
+:root,
+.light {
+  --background: #fbf8f1;
+  --foreground: #1b2a23;
+  --surface: #ffffff;
+  --surface-foreground: #1b2a23;
+  --surface-secondary: #f3eee1;
+  --overlay: #ffffff;
+  --muted: #5b675f;
+  --border: #e2dac8;
+  --separator: #e9e2d3;
+  --accent: #1d5a42;
+  --accent-foreground: #ffffff;
+  --accent-soft: #e0ece2;
+  --accent-soft-foreground: #1d5a42;
+  --action: #c5402a;
+  --action-hover: #ac3420;
+  --action-foreground: #ffffff;
+  --star: #d98a00;
+  --danger: #b3261e;
+  --danger-soft: #fae4e1;
+  --danger-soft-foreground: #8f1d17;
+  --warning-soft: #fbedcc;
+  --warning-soft-foreground: #6d4a00;
+  --field-background: #ffffff;
+  --field-foreground: #1b2a23;
+  --control-border: #8b9389;
+  --focus: #1d5a42;
+  --radius: 0.625rem;
 }
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
+.dark {
+  --background: #121f19;
+  --foreground: #f0ecdf;
+  --surface: #1a2b23;
+  --surface-foreground: #f0ecdf;
+  --surface-secondary: #22372d;
+  --overlay: #1f3229;
+  --muted: #a9b8ad;
+  --border: #33493d;
+  --separator: #2b4035;
+  --accent: #95d5b0;
+  --accent-foreground: #0f2019;
+  --accent-soft: #254536;
+  --accent-soft-foreground: #b4e4c8;
+  --action: #ff8a6c;
+  --action-hover: #ff9f86;
+  --action-foreground: #2b0d05;
+  --star: #f5b83d;
+  --danger: #ff9d93;
+  --danger-soft: #4a2420;
+  --danger-soft-foreground: #ffc4bd;
+  --warning-soft: #43371a;
+  --warning-soft-foreground: #f6d88d;
+  --field-background: #15251e;
+  --field-foreground: #f0ecdf;
+  --control-border: #72877b;
+  --focus: #95d5b0;
 }
 
-.swiper-pagination-bullet {
-    background: white !important;
-    opacity: 0.7;
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-action-foreground: var(--action-foreground);
+  --color-star: var(--star);
+  --color-control: var(--control-border);
 }
 
-.swiper-pagination-bullet-active {
-    background: #006FEE !important;
-    opacity: 1;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--background);
+    color: var(--foreground);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
-.swiper-button-next,
-.swiper-button-prev {
-    color: white !important;
-    transform: scale(0.7);
-    /* Smaller arrows look cleaner */
+@layer components {
+  .page {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.8rem;
+    border-radius: 0.625rem;
+    border: 1px solid var(--control-border);
+    background-color: var(--field-background);
+    color: var(--field-foreground);
+  }
+  .field::placeholder {
+    color: var(--muted);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+  select.field {
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23809086' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+  }
+  .prose-page h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    margin-top: 2.25rem;
+    margin-bottom: 0.5rem;
+  }
+  .prose-page p,
+  .prose-page li {
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .prose-page p + p {
+    margin-top: 0.75rem;
+  }
 }

@@ -1,19 +1,12 @@
-import { NextResponse } from 'next/server'
-import { auth } from './lib/auth'
-import { headers } from 'next/headers'
+import { NextResponse } from 'next/server';
+import { getSessionCookie } from 'better-auth/cookies';
 
-export async function proxy(request) {
-  const session = await auth.api.getSession({
-    headers: await headers()
-  });
-
-  if (session) {
-    return NextResponse.next();
-  }
-
-  return NextResponse.redirect(new URL('/login', request.url));
+/** Quick redirect for visitors without a login cookie. Pages and the API still check the session properly. */
+export function proxy(request) {
+  if (getSessionCookie(request)) return NextResponse.next();
+  const login = new URL('/login', request.url);
+  login.searchParams.set('next', request.nextUrl.pathname + request.nextUrl.search);
+  return NextResponse.redirect(login);
 }
 
-export const config = {
-  matcher: ['/add-tutor', '/my-tutor', '/my-booking-sessions', '/tutors/:id*'],
-}
+export const config = { matcher: ['/dashboard/:path*', '/admin/:path*'] };
