@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'MediQueue. Find a tutor and book a time that suits you.';
+export const alt = 'PickTutor. Find a tutor and book a time that suits you.';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -18,7 +18,7 @@ export default function Image() {
               <circle cx="15.5" cy="17" r="3" fill="#fff" opacity="0.75" />
               <circle cx="23" cy="12.5" r="3.8" fill="#c5402a" />
             </svg>
-            MediQueue
+            PickTutor
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', marginTop: 44, fontSize: 80, lineHeight: 1.08, letterSpacing: -2 }}>
             <span>Find a tutor.</span>

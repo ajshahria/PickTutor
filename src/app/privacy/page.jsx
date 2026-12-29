@@ -1,6 +1,6 @@
 export const metadata = {
     title: "Privacy Policy",
-    description: "How MediQueue collects, uses, and protects account and booking information.",
+    description: "How PickTutor collects, uses, and protects account and booking information.",
 };
 
 const sections = [
@@ -8,7 +8,7 @@ const sections = [
         title: "Information we collect",
         content: (
             <>
-                <p>When you create an account or sign in with Google, MediQueue receives your name, email address, profile image if you have one, and the identifiers needed to keep you signed in.</p>
+                <p>When you create an account or sign in with Google, PickTutor receives your name, email address, profile image if you have one, and the identifiers needed to keep you signed in.</p>
                 <p>We also store what you submit when you create a tutor profile or request a lesson: subjects, weekly hours, prices, city, lesson times, notes, reviews, and your phone number.</p>
             </>
         ),
@@ -16,19 +16,19 @@ const sections = [
     {
         title: "How we use information",
         content: (
-            <p>We use this information to authenticate your account, display your profile, publish and manage tutor listings, create and manage bookings, prevent misuse, and operate and improve MediQueue.</p>
+            <p>We use this information to authenticate your account, display your profile, publish and manage tutor listings, create and manage bookings, prevent misuse, and operate and improve PickTutor.</p>
         ),
     },
     {
         title: "Sharing and service providers",
         content: (
-            <p>We do not sell your personal information. Information is processed by service providers that help us run MediQueue, including Google for optional sign-in, MongoDB for data storage, and Vercel for hosting. Approved tutor profiles and reviews are visible to everyone. Your phone number is shown only to a tutor who has accepted your lesson. Email addresses are never shown to other users.</p>
+            <p>We do not sell your personal information. Information is processed by service providers that help us run PickTutor, including Google for optional sign-in, MongoDB for data storage, and Vercel for hosting. Approved tutor profiles and reviews are visible to everyone. Your phone number is shown only to a tutor who has accepted your lesson. Email addresses are never shown to other users.</p>
         ),
     },
     {
         title: "Cookies and security",
         content: (
-            <p>MediQueue uses authentication cookies or tokens to maintain your session. We apply reasonable safeguards and restrict protected operations to signed-in users, but no online service can guarantee absolute security.</p>
+            <p>PickTutor uses authentication cookies or tokens to maintain your session. We apply reasonable safeguards and restrict protected operations to signed-in users, but no online service can guarantee absolute security.</p>
         ),
     },
     {
@@ -40,13 +40,13 @@ const sections = [
     {
         title: "Children's privacy",
         content: (
-            <p>MediQueue is not directed to children under 13, and we do not knowingly collect personal information from children under 13.</p>
+            <p>PickTutor is not directed to children under 13, and we do not knowingly collect personal information from children under 13.</p>
         ),
     },
     {
         title: "Policy updates",
         content: (
-            <p>We may update this policy as MediQueue changes. The effective date on this page will be updated when revisions are published.</p>
+            <p>We may update this policy as PickTutor changes. The effective date on this page will be updated when revisions are published.</p>
         ),
     },
 ];
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
                     <h1 className="text-3xl font-bold sm:text-4xl">Privacy Policy</h1>
                     <p className="mt-3 text-sm text-muted">Effective December 29, 2026</p>
                     <p className="mt-6 text-lg leading-8">
-                        This policy explains how MediQueue handles information when you use our tutor discovery and booking platform.
+                        This policy explains how PickTutor handles information when you use our tutor discovery and booking platform.
                     </p>
                 </header>
 

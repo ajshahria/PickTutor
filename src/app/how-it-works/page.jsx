@@ -1,7 +1,7 @@
 import { LinkButton } from '@/ui/button';
 import { PageHeading } from '@/ui/misc';
 
-export const metadata = { title: 'How it works', description: 'How students book lessons and how tutors run their calendar on MediQueue.' };
+export const metadata = { title: 'How it works', description: 'How students book lessons and how tutors run their calendar on PickTutor.' };
 
 const guides = [
   {
@@ -29,7 +29,7 @@ const guides = [
 export default function HowItWorksPage() {
   return (
     <div className="page py-12">
-      <PageHeading title="How MediQueue works">Real free times, clear prices, and nothing confirmed until both people agree.</PageHeading>
+      <PageHeading title="How PickTutor works">Real free times, clear prices, and nothing confirmed until both people agree.</PageHeading>
       <div className="grid gap-14 lg:grid-cols-2">
         {guides.map(({ title, action, steps }) => (
           <section key={title}>

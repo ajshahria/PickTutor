@@ -25,7 +25,7 @@ export function AccountForm({ user }) {
     setErrors(found);
     if (Object.keys(found).length) return;
     setBusy(true);
-    const { error } = await authClient.updateUser({ name: name.trim(), image: image.trim() || null }).catch(() => ({ error: { message: 'We could not reach MediQueue. Please try again.' } }));
+    const { error } = await authClient.updateUser({ name: name.trim(), image: image.trim() || null }).catch(() => ({ error: { message: 'We could not reach PickTutor. Please try again.' } }));
     setBusy(false);
     if (error) return setErrors({ form: error.message || 'Your changes were not saved.' });
     clearToken();

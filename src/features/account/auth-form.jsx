@@ -35,7 +35,7 @@ export function AuthForm({ mode, next, google }) {
   const run = async (label, action) => {
     setBusy(label);
     setFailure('');
-    const { error } = await action().catch(() => ({ error: { message: 'We could not reach MediQueue. Please try again.' } }));
+    const { error } = await action().catch(() => ({ error: { message: 'We could not reach PickTutor. Please try again.' } }));
     if (error) {
       setFailure(error.message || 'That did not work. Please try again.');
       setBusy(null);
@@ -110,7 +110,7 @@ export function AuthForm({ mode, next, google }) {
       )}
 
       <p className="mt-6 text-center text-muted">
-        {isSignUp ? 'Already have an account?' : 'New to MediQueue?'}{' '}
+        {isSignUp ? 'Already have an account?' : 'New to PickTutor?'}{' '}
         <Link href={otherPage} className="font-semibold text-accent underline underline-offset-4">{isSignUp ? 'Log in' : 'Sign up'}</Link>
       </p>
     </div>

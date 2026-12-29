@@ -1,7 +1,7 @@
 import { ChevronDown } from 'lucide-react';
 
 export const questions = [
-  ['How do I pay for a lesson?', 'You pay your tutor directly, in the way you agree together. MediQueue shows each price up front and never asks for card details.'],
+  ['How do I pay for a lesson?', 'You pay your tutor directly, in the way you agree together. PickTutor shows each price up front and never asks for card details.'],
   ['What is a trial lesson?', 'A 30-minute first meeting to see whether you work well together. Many tutors offer it for free. You can take one trial with each tutor.'],
   ['When is my lesson confirmed?', 'After you send a request, the tutor accepts or declines it. Once accepted, the meeting link or address appears under My lessons.'],
   ['Can I change or cancel a lesson?', 'Yes. A request can be changed or cancelled at any time. A confirmed lesson can be moved or cancelled up to 12 hours before it starts.'],

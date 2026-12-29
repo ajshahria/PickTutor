@@ -1,4 +1,4 @@
-# MediQueue
+# PickTutor
 
 A tutor booking website. Students compare tutors, see their real free times and book an exact slot. Tutors set weekly hours and accept or decline requests.
 

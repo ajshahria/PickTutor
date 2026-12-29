@@ -4,7 +4,7 @@ import { Logo } from '@/ui/logo';
 const groups = [
   { title: 'Learn', links: [['/tutors', 'Find a tutor'], ['/how-it-works', 'How it works'], ['/faq', 'Questions']] },
   { title: 'Teach', links: [['/dashboard/tutor-profile', 'Become a tutor'], ['/dashboard/teaching', 'Teaching dashboard']] },
-  { title: 'MediQueue', links: [['/about', 'About'], ['/privacy', 'Privacy'], ['/terms', 'Terms']] },
+  { title: 'PickTutor', links: [['/about', 'About'], ['/privacy', 'Privacy'], ['/terms', 'Terms']] },
 ];
 
 export const Footer = () => (

@@ -6,7 +6,7 @@ export class ApiError extends Error {
   }
 }
 
-/** Calls the MediQueue API. Returns the data, or throws an ApiError with a message that is safe to show. */
+/** Calls the PickTutor API. Returns the data, or throws an ApiError with a message that is safe to show. */
 export async function request(path, { method = 'GET', body, token, ...options } = {}) {
   let response;
   try {
@@ -20,7 +20,7 @@ export async function request(path, { method = 'GET', body, token, ...options } 
       ...options,
     });
   } catch {
-    throw new ApiError(0, 'offline', 'We could not reach MediQueue. Check your connection and try again.');
+    throw new ApiError(0, 'offline', 'We could not reach PickTutor. Check your connection and try again.');
   }
   const data = await response.json().catch(() => null);
   if (!response.ok) {

@@ -14,9 +14,9 @@ const description = 'Compare tutors, see their real free times and book a trial 
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: 'MediQueue – find a tutor and book a time', template: '%s | MediQueue' },
+  title: { default: 'PickTutor – find a tutor and book a time', template: '%s | PickTutor' },
   description,
-  openGraph: { siteName: 'MediQueue', type: 'website' },
+  openGraph: { siteName: 'PickTutor', type: 'website' },
 };
 
 export default function RootLayout({ children }) {
