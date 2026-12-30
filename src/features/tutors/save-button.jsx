@@ -13,7 +13,7 @@ export function SaveButton({ tutor, withLabel = false }) {
   return (
     <button type="button" onClick={click} aria-pressed={saved} aria-label={withLabel ? undefined : `Save ${tutor.name}`}
       className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-2.5 font-medium transition-colors hover:bg-surface-secondary">
-      <Heart className={cx('size-5', saved ? 'fill-action text-action' : 'text-muted')} aria-hidden />
+      <Heart className={cx('size-5', saved ? 'fill-alert text-alert' : 'text-muted')} aria-hidden />
       {withLabel && (saved ? 'Saved' : 'Save')}
     </button>
   );

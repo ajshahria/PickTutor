@@ -26,9 +26,20 @@ export const EmptyState = ({ icon: Icon, title, children, action }) => (
 
 export const Skeleton = ({ className }) => <div className={cx('animate-pulse rounded-xl bg-surface-secondary', className)} aria-hidden />;
 
+/** Bold opening of a public page. */
+export const PageBand = ({ title, text, children }) => (
+  <header className="bg-sun text-sun-ink">
+    <div className="page py-10 sm:py-14">
+      <h1 className="text-5xl font-extrabold leading-none sm:text-6xl">{title}</h1>
+      {text && <p className="mt-4 max-w-2xl text-xl font-medium">{text}</p>}
+      {children}
+    </div>
+  </header>
+);
+
 export const PageHeading = ({ title, children }) => (
   <header className="mb-8">
-    <h1 className="text-3xl font-bold sm:text-4xl">{title}</h1>
-    {children && <p className="mt-2 max-w-2xl text-lg text-muted">{children}</p>}
+    <h1 className="text-4xl font-extrabold sm:text-5xl">{title}</h1>
+    {children && <p className="mt-3 max-w-2xl text-xl text-muted">{children}</p>}
   </header>
 );

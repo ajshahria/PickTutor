@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Eye, EyeOff } from 'lucide-react';
 import { authClient } from '@/lib/auth-client';
 import { clearToken } from '@/lib/api-client';
+import { TimesArt } from '@/features/home/art';
 import { DEMO_EMAILS, DEMO_PASSWORD, demoEnabled } from '@/lib/demo';
 import { Button } from '@/ui/button';
 import { Field, FormError } from '@/ui/form';
@@ -23,11 +24,16 @@ const check = ({ name, email, password }, isSignUp) => ({
   ...(isSignUp ? password.length < 8 && { password: 'Use at least 8 characters.' } : !password && { password: 'Enter your password.' }),
 });
 
-export function AuthForm({ mode, next, google }) {
+const googleFailures = {
+  account_not_linked: 'You already have an account with this email address. Log in with your password instead.',
+  access_denied: 'Google sign-in was cancelled.',
+};
+
+export function AuthForm({ mode, next, google, googleError }) {
   const isSignUp = mode === 'register';
   const [values, setValues] = useState({ name: '', email: '', password: '' });
   const [errors, setErrors] = useState({});
-  const [failure, setFailure] = useState('');
+  const [failure, setFailure] = useState(googleError ? googleFailures[googleError] || 'Google sign-in did not work. Please try again.' : '');
   const [busy, setBusy] = useState(null);
   const [visible, setVisible] = useState(false);
   const set = (key) => (event) => setValues({ ...values, [key]: event.target.value });
@@ -60,59 +66,65 @@ export function AuthForm({ mode, next, google }) {
   const otherPage = `${isSignUp ? '/login' : '/register'}?next=${encodeURIComponent(next)}`;
 
   return (
-    <div className="mx-auto w-full max-w-md px-5 py-12">
-      <h1 className="text-3xl font-bold">{isSignUp ? 'Create your account' : 'Welcome back'}</h1>
-      <p className="mt-2 text-muted">
-        {isSignUp ? 'Free for students. You can add a tutor profile later.' : 'Log in to book and manage your lessons.'}
-      </p>
+    <div className="grid min-h-[calc(100dvh-4rem)] lg:grid-cols-2">
+      <div className="hidden flex-col justify-between gap-12 bg-sun p-12 text-sun-ink lg:flex xl:p-16">
+        <p className="max-w-lg text-balance font-display text-6xl font-extrabold leading-[0.98] tracking-tight">Your next lesson is a few clicks away.</p>
+        <TimesArt />
+      </div>
+      <div className="mx-auto w-full max-w-md self-center px-5 py-12">
+        <h1 className="text-4xl font-extrabold">{isSignUp ? 'Create your account' : 'Welcome back'}</h1>
+        <p className="mt-2 text-muted">
+          {isSignUp ? 'Free for students. You can add a tutor profile later.' : 'Log in to book and manage your lessons.'}
+        </p>
 
-      {demoEnabled && (
-        <div className="mt-6 rounded-2xl bg-accent-soft p-4 text-accent-soft-foreground">
-          <p className="font-semibold">Just looking around?</p>
-          <p className="text-sm">Try a shared demo account. No sign-up needed.</p>
-          <div className="mt-3 grid grid-cols-2 gap-2">
-            <Button look="outline" size="sm" className="text-foreground" busy={busy === 'student'} disabled={Boolean(busy)} onClick={() => demo('student')}>Try as student</Button>
-            <Button look="outline" size="sm" className="text-foreground" busy={busy === 'tutor'} disabled={Boolean(busy)} onClick={() => demo('tutor')}>Try as tutor</Button>
-          </div>
-        </div>
-      )}
-
-      <form onSubmit={submit} noValidate className="mt-6 flex flex-col gap-4">
-        <FormError>{failure}</FormError>
-        {isSignUp && (
-          <Field label="Full name" error={errors.name}>
-            {(props) => <input {...props} autoComplete="name" maxLength={60} value={values.name} onChange={set('name')} />}
-          </Field>
-        )}
-        <Field label="Email" error={errors.email}>
-          {(props) => <input {...props} type="email" autoComplete="email" value={values.email} onChange={set('email')} />}
-        </Field>
-        <Field label="Password" hint={isSignUp ? 'At least 8 characters.' : undefined} error={errors.password}>
-          {(props) => (
-            <div className="relative">
-              <input {...props} className="field pr-12" type={visible ? 'text' : 'password'} maxLength={128}
-                autoComplete={isSignUp ? 'new-password' : 'current-password'} value={values.password} onChange={set('password')} />
-              <button type="button" onClick={() => setVisible(!visible)} aria-label={visible ? 'Hide password' : 'Show password'}
-                className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-xl text-muted hover:text-foreground">
-                {visible ? <EyeOff className="size-5" aria-hidden /> : <Eye className="size-5" aria-hidden />}
-              </button>
+        {demoEnabled && (
+          <div className="mt-6 rounded-2xl bg-accent-soft p-4 text-accent-soft-foreground">
+            <p className="font-semibold">Just looking around?</p>
+            <p className="text-sm">Try a shared demo account. No sign-up needed.</p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <Button look="outline" size="sm" className="text-foreground" busy={busy === 'student'} disabled={Boolean(busy)} onClick={() => demo('student')}>Try as student</Button>
+              <Button look="outline" size="sm" className="text-foreground" busy={busy === 'tutor'} disabled={Boolean(busy)} onClick={() => demo('tutor')}>Try as tutor</Button>
             </div>
+          </div>
+        )}
+
+        <form onSubmit={submit} noValidate className="mt-6 flex flex-col gap-4">
+          <FormError>{failure}</FormError>
+          {isSignUp && (
+            <Field label="Full name" error={errors.name}>
+              {(props) => <input {...props} autoComplete="name" maxLength={60} value={values.name} onChange={set('name')} />}
+            </Field>
           )}
-        </Field>
-        <Button type="submit" busy={busy === 'form'} disabled={Boolean(busy)}>{isSignUp ? 'Create account' : 'Log in'}</Button>
-      </form>
+          <Field label="Email" error={errors.email}>
+            {(props) => <input {...props} type="email" autoComplete="email" value={values.email} onChange={set('email')} />}
+          </Field>
+          <Field label="Password" hint={isSignUp ? 'At least 8 characters.' : undefined} error={errors.password}>
+            {(props) => (
+              <div className="relative">
+                <input {...props} className="field pr-12" type={visible ? 'text' : 'password'} maxLength={128}
+                  autoComplete={isSignUp ? 'new-password' : 'current-password'} value={values.password} onChange={set('password')} />
+                <button type="button" onClick={() => setVisible(!visible)} aria-label={visible ? 'Hide password' : 'Show password'}
+                  className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-xl text-muted hover:text-foreground">
+                  {visible ? <EyeOff className="size-5" aria-hidden /> : <Eye className="size-5" aria-hidden />}
+                </button>
+              </div>
+            )}
+          </Field>
+          <Button type="submit" busy={busy === 'form'} disabled={Boolean(busy)}>{isSignUp ? 'Create account' : 'Log in'}</Button>
+        </form>
 
-      {google && (
-        <Button look="outline" className="mt-3 w-full" busy={busy === 'google'} disabled={Boolean(busy)}
-          onClick={() => run('google', () => authClient.signIn.social({ provider: 'google', callbackURL: next }))}>
-          <GoogleIcon /> Continue with Google
-        </Button>
-      )}
+        {google && (
+          <Button look="outline" className="mt-3 w-full" busy={busy === 'google'} disabled={Boolean(busy)}
+            onClick={() => run('google', () => authClient.signIn.social({ provider: 'google', callbackURL: next, errorCallbackURL: `/login?next=${encodeURIComponent(next)}` }))}>
+            <GoogleIcon /> Continue with Google
+          </Button>
+        )}
 
-      <p className="mt-6 text-center text-muted">
-        {isSignUp ? 'Already have an account?' : 'New to PickTutor?'}{' '}
-        <Link href={otherPage} className="font-semibold text-accent underline underline-offset-4">{isSignUp ? 'Log in' : 'Sign up'}</Link>
-      </p>
+        <p className="mt-6 text-center text-muted">
+          {isSignUp ? 'Already have an account?' : 'New to PickTutor?'}{' '}
+          <Link href={otherPage} className="font-semibold text-accent underline underline-offset-4">{isSignUp ? 'Log in' : 'Sign up'}</Link>
+        </p>
+      </div>
     </div>
   );
 }

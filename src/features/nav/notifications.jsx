@@ -35,7 +35,7 @@ export function Notifications() {
         aria-label={state.unread ? `Notifications, ${state.unread} unread` : 'Notifications'}>
         <Bell className="size-5" aria-hidden />
         {state.unread > 0 && (
-          <span className="absolute right-1 top-1 grid min-w-4.5 place-items-center rounded-full bg-action px-1 text-xs font-bold leading-4.5 text-action-foreground">{state.unread}</span>
+          <span className="absolute right-1 top-1 grid min-w-4.5 place-items-center rounded-full bg-alert px-1 text-xs font-bold leading-4.5 text-alert-foreground">{state.unread}</span>
         )}
       </AriaButton>
       <Popover.Content placement="bottom end" className="w-80 max-w-[90vw]">

@@ -4,62 +4,71 @@
 /* One place for every colour. HeroUI components read the same variables. */
 :root,
 .light {
-  --background: #fbf8f1;
-  --foreground: #1b2a23;
+  --background: #ffffff;
+  --foreground: #16163a;
   --surface: #ffffff;
-  --surface-foreground: #1b2a23;
-  --surface-secondary: #f3eee1;
+  --surface-foreground: #16163a;
+  --surface-secondary: #f4f4f9;
   --overlay: #ffffff;
-  --muted: #5b675f;
-  --border: #e2dac8;
-  --separator: #e9e2d3;
-  --accent: #1d5a42;
+  --muted: #5a5b78;
+  --border: #dfdfeb;
+  --separator: #e8e8f1;
+  --accent: #2b3fd6;
   --accent-foreground: #ffffff;
-  --accent-soft: #e0ece2;
-  --accent-soft-foreground: #1d5a42;
-  --action: #c5402a;
-  --action-hover: #ac3420;
+  --accent-soft: #e9ecff;
+  --accent-soft-foreground: #2233b5;
+  --action: #16163a;
+  --action-hover: #30305f;
   --action-foreground: #ffffff;
-  --star: #d98a00;
+  --alert: #d93a2b;
+  --alert-foreground: #ffffff;
+  /* Highlighter yellow and the ink written on it. Both stay the same in dark mode. */
+  --sun: #ffcb2e;
+  --sun-ink: #16163a;
+  --ink: #16163a;
+  --star: #cc8000;
   --danger: #b3261e;
-  --danger-soft: #fae4e1;
+  --danger-soft: #fde8e6;
   --danger-soft-foreground: #8f1d17;
-  --warning-soft: #fbedcc;
-  --warning-soft-foreground: #6d4a00;
+  --warning-soft: #fff0bf;
+  --warning-soft-foreground: #664700;
   --field-background: #ffffff;
-  --field-foreground: #1b2a23;
-  --control-border: #8b9389;
-  --focus: #1d5a42;
+  --field-foreground: #16163a;
+  --control-border: #85869f;
+  --focus: #2b3fd6;
   --radius: 0.625rem;
 }
 
 .dark {
-  --background: #121f19;
-  --foreground: #f0ecdf;
-  --surface: #1a2b23;
-  --surface-foreground: #f0ecdf;
-  --surface-secondary: #22372d;
-  --overlay: #1f3229;
-  --muted: #a9b8ad;
-  --border: #33493d;
-  --separator: #2b4035;
-  --accent: #95d5b0;
-  --accent-foreground: #0f2019;
-  --accent-soft: #254536;
-  --accent-soft-foreground: #b4e4c8;
-  --action: #ff8a6c;
-  --action-hover: #ff9f86;
-  --action-foreground: #2b0d05;
-  --star: #f5b83d;
+  --background: #0f1024;
+  --foreground: #f3f3fb;
+  --surface: #1a1b36;
+  --surface-foreground: #f3f3fb;
+  --surface-secondary: #222446;
+  --overlay: #1f2040;
+  --muted: #adafcf;
+  --border: #34365c;
+  --separator: #2a2c50;
+  --accent: #aab6ff;
+  --accent-foreground: #11132e;
+  --accent-soft: #2b3163;
+  --accent-soft-foreground: #cfd6ff;
+  --action: #ffcb2e;
+  --action-hover: #ffd966;
+  --action-foreground: #16163a;
+  --alert: #ff8a7a;
+  --alert-foreground: #2b0a05;
+  --ink: #1f2148;
+  --star: #ffc53d;
   --danger: #ff9d93;
-  --danger-soft: #4a2420;
+  --danger-soft: #4a2433;
   --danger-soft-foreground: #ffc4bd;
-  --warning-soft: #43371a;
-  --warning-soft-foreground: #f6d88d;
-  --field-background: #15251e;
-  --field-foreground: #f0ecdf;
-  --control-border: #72877b;
-  --focus: #95d5b0;
+  --warning-soft: #453a1c;
+  --warning-soft-foreground: #ffdf8a;
+  --field-background: #15162e;
+  --field-foreground: #f3f3fb;
+  --control-border: #7779a3;
+  --focus: #aab6ff;
 }
 
 @theme inline {
@@ -68,6 +77,11 @@
   --color-action: var(--action);
   --color-action-hover: var(--action-hover);
   --color-action-foreground: var(--action-foreground);
+  --color-alert: var(--alert);
+  --color-alert-foreground: var(--alert-foreground);
+  --color-sun: var(--sun);
+  --color-sun-ink: var(--sun-ink);
+  --color-ink: var(--ink);
   --color-star: var(--star);
   --color-control: var(--control-border);
 }
@@ -87,7 +101,7 @@
   h3 {
     font-family: var(--font-display);
     text-wrap: balance;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
   p {
     text-wrap: pretty;
@@ -139,9 +153,23 @@
   select.field {
     appearance: none;
     padding-right: 2.25rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23809086' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2385869f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.75rem center;
+  }
+  /* A highlighter stroke that draws itself under a link. */
+  .marker {
+    background: linear-gradient(var(--sun), var(--sun)) no-repeat 0 88% / 0 38%;
+    transition: background-size 0.25s ease-out;
+  }
+  a:hover > .marker,
+  a:focus-visible > .marker {
+    background-size: 100% 38%;
+  }
+  .dark a:hover > .marker,
+  .dark a:focus-visible > .marker {
+    color: var(--sun);
+    background-size: 0 38%;
   }
   .prose-page h2 {
     font-size: 1.375rem;

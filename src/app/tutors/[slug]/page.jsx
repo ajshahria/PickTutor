@@ -7,8 +7,8 @@ import { SaveButton } from '@/features/tutors/save-button';
 import { TopRated } from '@/features/tutors/tutor-card';
 import { publicApi } from '@/lib/api-server';
 import { MODES, plural } from '@/lib/options';
-import { Avatar } from '@/ui/avatar';
 import { Badge, Card } from '@/ui/misc';
+import { Photo } from '@/ui/photo';
 import { Rating } from '@/ui/rating';
 
 const getTutor = cache(async (slug) => (await publicApi(`/tutors/${encodeURIComponent(slug)}`)).tutor);
@@ -35,16 +35,16 @@ export default async function TutorPage({ params, searchParams }) {
   const time = typeof at === 'string' && !Number.isNaN(Date.parse(at)) ? new Date(at).toISOString() : null;
 
   return (
-    <div className="page pb-24 pt-6 lg:pb-0">
+    <div className="page pb-24 pt-6 lg:pb-20">
       <Link href="/tutors" className="inline-flex min-h-11 items-center gap-2 font-medium text-muted hover:text-foreground"><ArrowLeft className="size-4" aria-hidden />All tutors</Link>
 
       <div className="mt-2 grid gap-10 lg:grid-cols-[1fr_23.5rem]">
         <div className="min-w-0 space-y-10">
           <header className="flex flex-col gap-5 sm:flex-row sm:gap-7">
-            <Avatar src={tutor.photo} name={tutor.name} size={160} className="rounded-2xl" priority />
+            <Photo src={tutor.photo} name={tutor.name} width={520} height={520} priority className="size-36 shrink-0 rounded-3xl sm:size-56" />
             <div>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <h1 className="text-3xl font-bold sm:text-4xl">{tutor.name}</h1>
+                <h1 className="text-4xl font-extrabold sm:text-5xl">{tutor.name}</h1>
                 {tutor.topRated && <TopRated />}
               </div>
               <p className="mt-1 text-xl font-medium leading-snug">{tutor.headline}</p>

@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Atom, BookOpen, Calculator, ChartNoAxesColumn, Code, Dna, FlaskConical, Languages, Monitor, Music, Palette, PenLine } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { CompareArt, MeetArt, TimesArt } from '@/features/home/art';
 import { Faq, questions } from '@/features/home/faq';
 import { Hero } from '@/features/home/hero';
 import { TutorTile } from '@/features/tutors/tutor-card';
@@ -7,86 +8,97 @@ import { publicApi } from '@/lib/api-server';
 import { plural } from '@/lib/options';
 import { LinkButton } from '@/ui/button';
 
-const icons = { Mathematics: Calculator, Physics: Atom, Chemistry: FlaskConical, Biology: Dna, English: BookOpen, ICT: Monitor, Programming: Code, Accounting: PenLine, Economics: ChartNoAxesColumn, Bangla: Languages, Art: Palette, Music };
+const DAY = 24 * 60 * 60 * 1000;
+// These numbers may be a minute old, which keeps the page fast.
+const options = { next: { revalidate: 60 } };
 
-const steps = [
-  ['Compare', 'Filter by subject, price and the days you have free. Read reviews from students who took a lesson.'],
-  ['Choose a time', 'Pick a free time from the tutor’s calendar. It is shown in your own time zone.'],
-  ['Meet', 'The tutor accepts and shares a link or address. Start with a short trial, then decide.'],
-];
+/** The best rated tutors with free times in the next two weeks, for the picker at the top. */
+async function withFreeTimes(tutors) {
+  const from = new Date();
+  const range = `from=${from.toISOString()}&to=${new Date(from.getTime() + 14 * DAY).toISOString()}`;
+  const found = await Promise.all(tutors.filter((tutor) => tutor.nextSlot).slice(0, 6).map(async (tutor) => {
+    const { slots } = await publicApi(`/tutors/${tutor.slug}/slots?type=${tutor.trial.enabled ? 'trial' : 'regular'}&${range}`, options);
+    return { ...tutor, slots };
+  }));
+  return found.filter(({ slots }) => slots.length).slice(0, 4);
+}
 
 export default async function HomePage() {
-  // These numbers may be a minute old, which keeps the page fast.
-  const options = { next: { revalidate: 60 } };
   const [{ tutors }, stats] = await Promise.all([publicApi('/tutors', options), publicApi('/stats', options)]);
-  const soonest = tutors.filter((t) => t.nextSlot).sort((a, b) => a.nextSlot.localeCompare(b.nextSlot)).slice(0, 3);
+  const picks = await withFreeTimes(tutors);
+
+  const steps = tutors.length > 1 && [
+    ['Compare tutors', 'Filter by subject, price and the days you have free. Reviews only come from students who took a lesson.', <CompareArt key="art" tutors={tutors} />],
+    ['Pick a time', 'Choose a free time straight from the tutor’s calendar. It is always shown in your own time zone.', <TimesArt key="art" />],
+    ['Meet your tutor', 'The tutor accepts and shares a link or address. Start with a short trial, then decide.', <MeetArt key="art" tutor={tutors[0]} />],
+  ];
 
   return (
     <>
-      <Hero tutors={soonest} />
+      <Hero tutors={picks} popular={stats.subjects.slice(0, 3).map(({ name }) => name)} />
 
       {stats.subjects.length > 0 && (
-        <section className="border-y border-border bg-surface-secondary py-14">
-          <div className="page">
-            <h2 className="text-3xl font-bold">What do you want to learn?</h2>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {stats.subjects.map(({ name, tutors: count, fromPrice }) => {
-                const Icon = icons[name] || BookOpen;
-                return (
-                  <li key={name}>
-                    <Link href={`/tutors?subject=${encodeURIComponent(name)}`} className="flex items-center gap-4 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-accent">
-                      <Icon className="size-7 shrink-0 text-accent" strokeWidth={1.7} aria-hidden />
-                      <span><span className="block text-lg font-semibold leading-tight">{name}</span><span className="text-sm text-muted">{plural(count, 'tutor')} from ${fromPrice}</span></span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+        <section className="page py-16 sm:py-24">
+          <h2 className="text-xl font-bold text-muted">What do you want to learn?</h2>
+          <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-3 sm:gap-x-11 sm:gap-y-5">
+            {stats.subjects.map(({ name, tutors: count }) => (
+              <li key={name}>
+                <Link href={`/tutors?subject=${encodeURIComponent(name)}`} aria-label={`${name}, ${plural(count, 'tutor')}`} className="inline-flex items-start font-display text-4xl font-extrabold tracking-tight sm:text-6xl">
+                  <span className="marker">{name}</span>
+                  <span className="ml-1.5 mt-1 text-base font-bold text-muted sm:text-lg" aria-hidden>{count}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
       {tutors.length > 0 && (
-        <section className="page py-16">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <section className="page pb-16 sm:pb-24">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="text-3xl font-bold">Students rate these tutors highest</h2>
-              {stats.rating && <p className="mt-1 text-muted">Average of {stats.rating} out of 5 from {plural(stats.reviews, 'review')} after {plural(stats.lessons, 'lesson')}.</p>}
+              <h2 className="text-4xl font-extrabold sm:text-5xl">Tutors students rate highest</h2>
+              {stats.rating && <p className="mt-2 text-lg text-muted">{stats.rating} out of 5 on average, from {plural(stats.reviews, 'review')}.</p>}
             </div>
-            <LinkButton look="outline" href="/tutors">See all {stats.tutors} tutors</LinkButton>
+            <LinkButton look="outline" href="/tutors">See all {stats.tutors} tutors<ArrowRight className="size-4" aria-hidden /></LinkButton>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{tutors.slice(0, 6).map((tutor) => <TutorTile key={tutor.id} tutor={tutor} />)}</div>
+          <div className="grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">{tutors.slice(0, 8).map((tutor, index) => <TutorTile key={tutor.id} tutor={tutor} className={index > 3 && 'max-sm:hidden'} />)}</div>
         </section>
       )}
 
-      <section className="page py-6">
-        <h2 className="text-3xl font-bold">From search to first lesson</h2>
-        <ol className="mt-8 grid gap-8 sm:grid-cols-3">
-          {steps.map(([title, text], index) => (
-            <li key={title} className="border-t-4 border-accent pt-5">
-              <span className="font-display text-xl font-bold">{index + 1}. {title}</span>
-              <p className="mt-2 text-muted">{text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="page py-16">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-accent px-7 py-10 text-accent-foreground sm:px-12 md:flex-row md:items-center">
-          <div className="max-w-xl">
-            <h2 className="text-3xl font-bold">Good at something? Teach it.</h2>
-            <p className="mt-2 text-lg opacity-90">Set your own price and weekly hours. You decide which requests to accept.</p>
+      {steps && (
+        <section className="bg-surface-secondary py-16 sm:py-24">
+          <div className="page">
+            <h2 className="max-w-xl text-4xl font-extrabold sm:text-5xl">From search to first lesson</h2>
+            <ol className="mt-12 grid gap-12 md:grid-cols-3 md:gap-8">
+              {steps.map(([title, text, art], index) => (
+                <li key={title}>
+                  <div className={`grid h-64 place-items-center rounded-3xl p-5 ${['bg-accent-soft', 'bg-sun', 'bg-accent-soft'][index]}`}>{art}</div>
+                  <h3 className="mt-6 text-2xl font-bold">{index + 1}. {title}</h3>
+                  <p className="mt-2 text-lg text-muted">{text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-          <LinkButton href="/dashboard/tutor-profile" size="lg" className="bg-surface !text-foreground hover:bg-surface-secondary">Become a tutor</LinkButton>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="page grid gap-6 lg:grid-cols-[1fr_2fr]">
+      <section className="page grid gap-8 py-16 sm:py-24 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <div>
-          <h2 className="text-3xl font-bold">Common questions</h2>
-          <Link href="/faq" className="mt-3 inline-block font-semibold text-accent underline underline-offset-4">Read all questions</Link>
+          <h2 className="text-4xl font-extrabold sm:text-5xl">Good to know</h2>
+          <Link href="/faq" className="mt-4 inline-block font-semibold text-accent underline underline-offset-4">Read all questions</Link>
         </div>
         <Faq items={questions.slice(0, 4)} />
+      </section>
+
+      <section className="bg-sun text-sun-ink">
+        <div className="page flex flex-col items-start justify-between gap-8 py-16 md:flex-row md:items-center">
+          <div className="max-w-2xl">
+            <h2 className="text-4xl font-extrabold sm:text-6xl">Teach what you know</h2>
+            <p className="mt-4 text-xl font-medium">Set your own price and weekly hours, and accept only the requests that suit you. Students pay you directly.</p>
+          </div>
+          <LinkButton href="/dashboard/tutor-profile" size="lg" className="bg-sun-ink !text-white hover:!bg-[#30305f]">Become a tutor</LinkButton>
+        </div>
       </section>
     </>
   );

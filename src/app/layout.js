@@ -1,4 +1,4 @@
-import { Bricolage_Grotesque, Figtree } from 'next/font/google';
+import { Figtree, Gabarito } from 'next/font/google';
 import { ToastContainer } from 'react-toastify';
 import { AccountProvider } from '@/features/account/account-context';
 import { Footer } from '@/features/nav/footer';
@@ -7,7 +7,7 @@ import { ThemeScript } from '@/features/nav/theme-toggle';
 import { siteUrl } from '@/lib/site';
 import './globals.css';
 
-const heading = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-heading' });
+const heading = Gabarito({ subsets: ['latin'], variable: '--font-heading' });
 const body = Figtree({ subsets: ['latin'], variable: '--font-body' });
 
 const description = 'Compare tutors, see their real free times and book a trial lesson in under two minutes.';

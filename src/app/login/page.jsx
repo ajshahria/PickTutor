@@ -7,7 +7,8 @@ import { safeNext } from '@/lib/next-path';
 export const metadata = { title: 'Log in' };
 
 export default async function LoginPage({ searchParams }) {
-  const next = safeNext((await searchParams).next);
+  const { next: wanted, error } = await searchParams;
+  const next = safeNext(wanted);
   if (await getSession()) redirect(next);
-  return <AuthForm mode="login" next={next} google={googleEnabled} />;
+  return <AuthForm mode="login" next={next} google={googleEnabled} googleError={typeof error === 'string' ? error : undefined} />;
 }

@@ -1,5 +1,5 @@
 import { LinkButton } from '@/ui/button';
-import { PageHeading } from '@/ui/misc';
+import { PageBand } from '@/ui/misc';
 
 export const metadata = { title: 'How it works', description: 'How students book lessons and how tutors run their calendar on PickTutor.' };
 
@@ -28,17 +28,17 @@ const guides = [
 
 export default function HowItWorksPage() {
   return (
-    <div className="page py-12">
-      <PageHeading title="How PickTutor works">Real free times, clear prices, and nothing confirmed until both people agree.</PageHeading>
-      <div className="grid gap-14 lg:grid-cols-2">
+    <>
+      <PageBand title="How PickTutor works" text="Real free times, clear prices, and nothing confirmed until both people agree." />
+      <div className="page grid gap-x-20 gap-y-16 py-16 sm:py-20 lg:grid-cols-2">
         {guides.map(({ title, action, steps }) => (
           <section key={title}>
-            <h2 className="text-2xl font-bold">{title}</h2>
-            <ol className="mt-6 space-y-6">
+            <h2 className="text-3xl font-extrabold sm:text-4xl">{title}</h2>
+            <ol className="mt-8 space-y-8">
               {steps.map(([name, text], index) => (
-                <li key={name} className="grid grid-cols-[2.5rem_1fr] gap-4">
-                  <span className="grid size-10 place-items-center rounded-full bg-accent-soft font-display text-lg font-bold text-accent-soft-foreground" aria-hidden>{index + 1}</span>
-                  <div><h3 className="text-lg font-bold">{name}</h3><p className="mt-1 text-muted">{text}</p></div>
+                <li key={name} className="grid grid-cols-[3rem_1fr] gap-5">
+                  <span className="grid size-12 place-items-center rounded-xl bg-sun font-display text-2xl font-extrabold text-sun-ink" aria-hidden>{index + 1}</span>
+                  <div><h3 className="text-xl font-bold">{name}</h3><p className="mt-1 text-lg text-muted">{text}</p></div>
                 </li>
               ))}
             </ol>
@@ -46,6 +46,6 @@ export default function HowItWorksPage() {
           </section>
         ))}
       </div>
-    </div>
+    </>
   );
 }

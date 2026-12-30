@@ -51,12 +51,11 @@ export default async function TutorsPage({ searchParams }) {
   const filters = readFilters(await searchParams);
   const results = publicApi(`/tutors${toQuery(filters)}`);
   return (
-    <div className="page py-10">
-      <h1 className="mb-6 text-3xl font-bold sm:text-4xl">{filters.subject ? `${filters.subject} tutors` : 'Find your tutor'}</h1>
-      <Filters filters={filters} count={<Suspense key={toQuery(filters)}><Count results={results} /></Suspense>} />
-      <div className="mt-4">
+    <>
+      <Filters filters={filters} title={filters.subject ? `${filters.subject} tutors` : 'Find your tutor'} count={<Suspense key={toQuery(filters)}><Count results={results} /></Suspense>} />
+      <div className="page mt-4 pb-20">
         <Suspense key={toQuery(filters)} fallback={<Loading />}><Results filters={filters} results={results} /></Suspense>
       </div>
-    </div>
+    </>
   );
 }
