@@ -1,28 +1,188 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 
-:root {
-    --swiper-theme-color: #006FEE;
-    /* HeroUI Primary Blue */
+/* One place for every colour. HeroUI components read the same variables. */
+:root,
+.light {
+  --background: #ffffff;
+  --foreground: #16163a;
+  --surface: #ffffff;
+  --surface-foreground: #16163a;
+  --surface-secondary: #f4f4f9;
+  --overlay: #ffffff;
+  --muted: #5a5b78;
+  --border: #dfdfeb;
+  --separator: #e8e8f1;
+  --accent: #2b3fd6;
+  --accent-foreground: #ffffff;
+  --accent-soft: #e9ecff;
+  --accent-soft-foreground: #2233b5;
+  --action: #16163a;
+  --action-hover: #30305f;
+  --action-foreground: #ffffff;
+  --alert: #d93a2b;
+  --alert-foreground: #ffffff;
+  /* Highlighter yellow and the ink written on it. Both stay the same in dark mode. */
+  --sun: #ffcb2e;
+  --sun-ink: #16163a;
+  --ink: #16163a;
+  --star: #cc8000;
+  --danger: #b3261e;
+  --danger-soft: #fde8e6;
+  --danger-soft-foreground: #8f1d17;
+  --warning-soft: #fff0bf;
+  --warning-soft-foreground: #664700;
+  --field-background: #ffffff;
+  --field-foreground: #16163a;
+  --control-border: #85869f;
+  --focus: #2b3fd6;
+  --radius: 0.625rem;
 }
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
+.dark {
+  --background: #0f1024;
+  --foreground: #f3f3fb;
+  --surface: #1a1b36;
+  --surface-foreground: #f3f3fb;
+  --surface-secondary: #222446;
+  --overlay: #1f2040;
+  --muted: #adafcf;
+  --border: #34365c;
+  --separator: #2a2c50;
+  --accent: #aab6ff;
+  --accent-foreground: #11132e;
+  --accent-soft: #2b3163;
+  --accent-soft-foreground: #cfd6ff;
+  --action: #ffcb2e;
+  --action-hover: #ffd966;
+  --action-foreground: #16163a;
+  --alert: #ff8a7a;
+  --alert-foreground: #2b0a05;
+  --ink: #1f2148;
+  --star: #ffc53d;
+  --danger: #ff9d93;
+  --danger-soft: #4a2433;
+  --danger-soft-foreground: #ffc4bd;
+  --warning-soft: #453a1c;
+  --warning-soft-foreground: #ffdf8a;
+  --field-background: #15162e;
+  --field-foreground: #f3f3fb;
+  --control-border: #7779a3;
+  --focus: #aab6ff;
 }
 
-.swiper-pagination-bullet {
-    background: white !important;
-    opacity: 0.7;
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-action-foreground: var(--action-foreground);
+  --color-alert: var(--alert);
+  --color-alert-foreground: var(--alert-foreground);
+  --color-sun: var(--sun);
+  --color-sun-ink: var(--sun-ink);
+  --color-ink: var(--ink);
+  --color-star: var(--star);
+  --color-control: var(--control-border);
 }
 
-.swiper-pagination-bullet-active {
-    background: #006FEE !important;
-    opacity: 1;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--background);
+    color: var(--foreground);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
-.swiper-button-next,
-.swiper-button-prev {
-    color: white !important;
-    transform: scale(0.7);
-    /* Smaller arrows look cleaner */
+@layer components {
+  .page {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.8rem;
+    border-radius: 0.625rem;
+    border: 1px solid var(--control-border);
+    background-color: var(--field-background);
+    color: var(--field-foreground);
+  }
+  .field::placeholder {
+    color: var(--muted);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+  select.field {
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2385869f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+  }
+  /* A highlighter stroke that draws itself under a link. */
+  .marker {
+    background: linear-gradient(var(--sun), var(--sun)) no-repeat 0 88% / 0 38%;
+    transition: background-size 0.25s ease-out;
+  }
+  a:hover > .marker,
+  a:focus-visible > .marker {
+    background-size: 100% 38%;
+  }
+  .dark a:hover > .marker,
+  .dark a:focus-visible > .marker {
+    color: var(--sun);
+    background-size: 0 38%;
+  }
+  .prose-page h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    margin-top: 2.25rem;
+    margin-bottom: 0.5rem;
+  }
+  .prose-page p,
+  .prose-page li {
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .prose-page p + p {
+    margin-top: 0.75rem;
+  }
 }
