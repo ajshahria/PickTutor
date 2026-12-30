@@ -2,7 +2,7 @@
 
 A tutor booking website. Students compare tutors, see their real free times and book an exact slot. Tutors set weekly hours and accept or decline requests.
 
-**Live site:** https://medi-queue-tutor-booking-system-theta.vercel.app
+**Live site:** https://picktutor.vercel.app
 **API repository:** https://github.com/AbdulJulilShahria/MediQueue-Server
 
 ![Home page](docs/screenshots/home.jpg)
