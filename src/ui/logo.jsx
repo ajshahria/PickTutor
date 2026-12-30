@@ -14,7 +14,7 @@ export const LogoMark = ({ className = 'size-8' }) => (
 );
 
 export const Logo = () => (
-  <Link href="/" className="inline-flex items-center gap-2.5 rounded-lg font-display text-2xl font-extrabold tracking-tight">
+  <Link href="/" className="inline-flex items-center gap-2.5 rounded-lg font-display text-xl font-extrabold tracking-tight sm:text-2xl">
     <LogoMark />
     PickTutor
   </Link>
